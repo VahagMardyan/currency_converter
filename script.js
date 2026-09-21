@@ -12,7 +12,7 @@ const search_source = document.getElementById("search-source");
 const select_target = document.querySelector('#target');
 const search_target = document.getElementById('search-target');
 
-const btn_convert = document.querySelector('#convert');
+// const btn_convert = document.querySelector('#convert');
 const btn_convert_by_real_time = document.querySelector('#convertByRealTime');
 const btn_reset = document.querySelector('#reset');
 
@@ -20,16 +20,16 @@ const btn_swap = document.getElementById('swap-btn');
 const source_flag = document.getElementById('source-flag');
 const target_flag = document.getElementById('target-flag');
 
-let cachedLocalData = null;
-fetch(LOCAL_JSON)
-.then(response => response.json())
-.then(data => {
-    cachedLocalData = data;
-    btn_convert.title = `Convert as of ${data.meta['last_updated_at']}`;
-})
-.catch(err=>{
-    console.error(`Local JSON failed to load: ${err}`);
-});
+// let cachedLocalData = null;
+// fetch(LOCAL_JSON)
+// .then(response => response.json())
+// .then(data => {
+//     cachedLocalData = data;
+//     btn_convert.title = `Convert as of ${data.meta['last_updated_at']}`;
+// })
+// .catch(err=>{
+//     console.error(`Local JSON failed to load: ${err}`);
+// });
 
 let sourceOptions = [];
 let targetOptions = [];
@@ -104,13 +104,13 @@ search_target.addEventListener('input', ()=>{
     renderOptions(search_target, select_target, targetOptions, target_flag);
 });
 
-btn_convert.addEventListener('click', (event)=>{
-    if(cachedLocalData) {
-        convertMoney(cachedLocalData, event.target);
-    } else {
-        convertMoney(LOCAL_JSON, event.target);
-    }
-});
+// btn_convert.addEventListener('click', (event)=>{
+//     if(cachedLocalData) {
+//         convertMoney(cachedLocalData, event.target);
+//     } else {
+//         convertMoney(LOCAL_JSON, event.target);
+//     }
+// });
 
 btn_convert_by_real_time.addEventListener('click', (event) => {
     convertMoney(API_URL, event.target);
