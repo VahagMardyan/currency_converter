@@ -1,6 +1,18 @@
-# Dram · Currency converter
+# Currency Converter
 
-A TypeScript and Vite app using the Central Bank of Armenia's published reference rates. The interface reads a dated local snapshot. No API key is needed.
+[Open Currency Converter](https://vahagmardyan.github.io/currency_converter/)
+
+Convert between currencies using reference rates published by the Central Bank of Armenia. The date above the converter tells you when the bank published the rates. No API key is needed.
+
+## Features
+
+- Enter an amount with a decimal point or comma. The result updates as you type.
+- Search by currency code or English name. Press Enter to select the first match.
+- Swap currencies while keeping the amount, or reset to USD and AMD.
+- Select a popular currency below the converter to see its value in AMD.
+- Switch between light and dark themes on desktop or mobile.
+
+GitHub Actions checks for new rates every hour. If an update fails, the site keeps showing the last successfully published rates.
 
 ## Local development
 
@@ -20,8 +32,6 @@ The included snapshot also works offline without the update step. Open the addre
 - CBAAdapter parses XML, validates it with Zod, and divides each quoted rate by its amount. AMD has a unit rate of 1.
 - JsonRateRepository replaces public/rates.json only after writing a complete temporary file.
 - The browser converts using amount × source rate ÷ target rate. Display rounding never changes the saved rates.
-
-Enter an ungrouped amount using a decimal point or comma. Search by currency code or English name. Enter selects the first match. Escape closes the picker or clears the amount when focused.
 
 ## Verification
 

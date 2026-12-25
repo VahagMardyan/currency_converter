@@ -22,11 +22,10 @@ header {
     padding-bottom: 128px;
 }
 nav, main { width: min(950px, 92%); margin: auto }
-nav, nav strong, .topline, .summary, .row, .badge, #favorites button, #options button {
+nav, .topline, .summary, .row, .badge, #favorites button, #options button {
     display: flex; align-items: center; justify-content: space-between;
 }
 nav { height: 76px; border-bottom: 1px solid #ffffff26 }
-nav strong { gap: 10px; font-size: 22px; letter-spacing: -.6px }
 .logo, #theme, #swap, #close { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50% }
 .logo { background: #a1f6d2; color: #123b39; border-radius: 11px; font-size: 26px }
 #theme { font: 25px/1 system-ui; color: white; border: 1px solid #ffffff55 }
