@@ -6,5 +6,3 @@ export const CBAExchangeRateSchema = z.object({
     Rate: z.coerce.number().positive(),
     Difference: z.string()
 });
-
-export type CBAExchangeRate = z.infer<typeof CBAExchangeRateSchema>;
