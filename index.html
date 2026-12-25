@@ -1,55 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="USD currency converter">
-    <link rel="shortcut icon" href="logo/exchange.png   " type="image/x-icon">
-    <title>Currency Converter</title>
-    <script defer src="./script.js" type="module"></script>
-    <script defer src="./options.js" type="module"></script>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Convert currencies using published Central Bank of Armenia reference rates.">
+    <title>Currency Converter · Dram</title>
+    <link rel="icon" href="/logo/exchange.png">
+    <script type="module" src="/src/main.ts"></script>
 </head>
-
 <body>
-    <div id="parent">
-        <div class="main">
-            <h2>Currency Converter</h2>
-            <span></span>
-            <input type="number" placeholder="Enter amount:" min="0" step="0.01" required id="value" autocomplete="off">
-            <div class="currency-row">
-                <img id="source-flag" src="./logo/global_flag.png" alt="flag">
-                <select id="source" title="Choose source currency" required>
-                    <option value="" selected disabled>Choose The Source Currency</option>
-                    <!-- options.html -->
-                </select>
-            </div>
-            
-            <input type="search" id="search-source" placeholder="Search Source (optional):" autocomplete="off">
-            
-            <div id="swap-container">
-                <button id="swap-btn" type="button" title="Swap Currencies">&uArr;&dArr;</button>
-            </div>
-
-            <div class="currency-row">
-                <img id="target-flag" src="./logo/global_flag.png" alt="flag">
-                <select id="target" title="Choose the target currency" required>
-                    <option value="" selected disabled>Choose The Target Currency</option>
-                    <!-- options.js -->
-                </select>
-            </div>
-
-            <input type="search" id="search-target" placeholder="Search target  (optional):" autocomplete="off">
-            <input type="text" id="result" placeholder="Result:" readonly>
-            <div class="btns">
-                <!-- <button id="convert">Convert</button> -->
-                <button id="reset">Reset</button>
-                <!-- <button id="convertByRealTime" title="Enter">Convert By Real Time</button> -->
-                <button id="convertByRealTime" title="Enter">Convert</button>
-            </div>
+    <header>
+        <nav aria-label="Page">
+            <strong><span class="logo" aria-hidden="true">֏</span>Dram</strong>
+            <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+        </nav>
+        <div class="intro">
+            <h1>Currency converter</h1>
+            <p>Reference rates from the Central Bank of Armenia</p>
         </div>
-    </div>
+    </header>
+    <main>
+        <p id="status" role="status">Loading exchange rates…</p>
+        <button id="retry" hidden>Try again</button>
+        <section id="converter" hidden aria-label="Converter">
+            <div class="topline">
+                <span>Rates as of <time id="date"></time></span>
+                <button id="reset">↺ &nbsp;Reset</button>
+            </div>
+            <div class="pair">
+                <div class="field">
+                    <label for="amount">From</label>
+                    <div class="row">
+                        <input id="amount" inputmode="decimal" autocomplete="off" maxlength="24" placeholder="0" value="100" aria-describedby="error">
+                        <button id="from" aria-haspopup="dialog"></button>
+                    </div>
+                    <small id="fromName"></small>
+                </div>
+                <button id="swap" title="Swap currencies" aria-label="Swap currencies">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 8h17l-5-5M21 16H4l5 5"/>
+                    </svg>
+                </button>
+                <div class="field output">
+                    <label for="result">To</label>
+                    <div class="row">
+                        <input id="result" readonly placeholder="—">
+                        <button id="to" aria-haspopup="dialog"></button>
+                    </div>
+                    <small id="toName"></small>
+                </div>
+            </div>
+            <p role="alert" id="error"></p>
+            <div class="summary">
+                <div><small>Exchange rate</small><div id="unit"></div></div>
+                <button id="convert">Convert &nbsp; →</button>
+            </div>
+            <span id="announcement" class="sr" role="status"></span>
+        </section>
+        <section id="reference" hidden>
+            <h2>Rates in Armenian dram</h2>
+            <p>Choose a currency to convert it to AMD.</p>
+            <div id="favorites"></div>
+        </section>
+        <footer><a href="https://www.cba.am/en/exchange-rates-archive" target="_blank" rel="noopener">Central Bank of Armenia ↗</a></footer>
+    </main>
+    <dialog aria-labelledby="pickerTitle">
+        <div class="topline">
+            <h2 id="pickerTitle">Choose currency</h2>
+            <button id="close" aria-label="Close">×</button>
+        </div>
+        <input id="search" type="search" autofocus placeholder="Search by name or code" aria-label="Search currencies">
+        <div id="options"></div>
+    </dialog>
 </body>
-
 </html>
